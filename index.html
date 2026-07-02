@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryan's Watch DB</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<h1>Ryan's Watch DB</h1>
+<div class="content">
+    <div class="watch-details">
+        <div class="search-bar">
+            <input type="text" id="watchQuery" placeholder="Search brand or model..." />
+            <button id="searchBtn">Search</button>
+            <button id="randomBtn">Random Watch</button>
+        </div>
+        <div class="fields">
+            <div class="field-group">
+                <label>Brand</label>
+                <input type="text" id="brand" readonly />
+            </div>
+            <div class="field-group">
+                <label>Model</label>
+                <input type="text" id="model" readonly />
+            </div>
+            <div class="field-group">
+                <label>Reference Number</label>
+                <input type="text" id="reference" readonly />
+            </div>
+            <div class="field-row">
+                <div class="field-group">
+                    <label>Movement</label>
+                    <input type="text" id="movement" readonly />
+                </div>
+                <div class="field-group">
+                    <label>Case Material</label>
+                    <input type="text" id="caseMaterial" readonly />
+                </div>
+                <div class="field-group">
+                    <label>Case Size</label>
+                    <input type="text" id="caseDiameter" readonly />
+                </div>
+            </div>
+            <div class="field-row">
+                <div class="field-group">
+                    <label>Year of Production</label>
+                    <input type="text" id="year" readonly />
+                </div>
+                <div class="field-group">
+                    <label>Water Resistance</label>
+                    <input type="text" id="waterResistance" readonly />
+                </div>
+            </div>
+            <div class="field-group">
+                <label>Aggregate Market Price</label>
+                <input type="text" id="price" class="price-value" readonly />
+                <span class="price-source" id="priceSource"></span>
+            </div>
+            <div class="field-group">
+                <label>Description</label>
+                <textarea id="description" readonly rows="5"></textarea>
+            </div>
+        </div>
+    </div>
+    <div class="image-box" id="imageBox">
+        <div class="image-placeholder">
+            <span>&#9203;</span>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
+<script src="data.js"></script>
+<script src="index.js"></script>
+</body>
+</html>
