@@ -175,7 +175,83 @@ $('#watchQuery').keydown(function (event) {
   if (event.key === 'Enter') $('#searchBtn').click();
 });
 
+// ── Tourbillon ────────────────────────────────────────────────────────────
+// The SVG skeleton lives in index.html; here we generate the intricate,
+// repetitive geometry (minute track, escape-wheel teeth, balance screws, and
+// the spiral hairspring) so it stays crisp and easy to tweak. Animation is
+// entirely CSS — this only draws the static shapes.
+const SVG_NS = 'http://www.w3.org/2000/svg';
+
+function svgEl(name, attrs) {
+  const el = document.createElementNS(SVG_NS, name);
+  for (const k in attrs) el.setAttribute(k, attrs[k]);
+  return el;
+}
+
+function buildTourbillon() {
+  // Minute track: 60 marks, every 5th one longer.
+  const ticks = document.getElementById('tbTicks');
+  if (ticks) {
+    for (let i = 0; i < 60; i++) {
+      const a = (i * Math.PI) / 30;
+      const long = i % 5 === 0;
+      const r1 = long ? 78 : 81;
+      ticks.appendChild(svgEl('line', {
+        x1: (100 + r1 * Math.sin(a)).toFixed(2),
+        y1: (100 - r1 * Math.cos(a)).toFixed(2),
+        x2: (100 + 86 * Math.sin(a)).toFixed(2),
+        y2: (100 - 86 * Math.cos(a)).toFixed(2),
+        'stroke-width': long ? 1.8 : 1.1,
+      }));
+    }
+  }
+
+  // Escape wheel: pointed teeth around its hub at (100, 52).
+  const teeth = document.getElementById('tbEscapeTeeth');
+  if (teeth) {
+    const cx = 100, cy = 52, r = 13, n = 15;
+    let d = '';
+    for (let i = 0; i < n; i++) {
+      const a = (i * 2 * Math.PI) / n;
+      const next = a + (2 * Math.PI) / n;
+      const tip = a + 0.42 * ((2 * Math.PI) / n);
+      d += `M${(cx + r * Math.cos(a)).toFixed(2)} ${(cy + r * Math.sin(a)).toFixed(2)}`
+        + ` L${(cx + (r + 4.5) * Math.cos(tip)).toFixed(2)} ${(cy + (r + 4.5) * Math.sin(tip)).toFixed(2)}`
+        + ` L${(cx + r * Math.cos(next)).toFixed(2)} ${(cy + r * Math.sin(next)).toFixed(2)} `;
+    }
+    teeth.setAttribute('d', d);
+  }
+
+  // Balance wheel: eight timing screws evenly around the rim (r = 40).
+  const screws = document.getElementById('tbScrews');
+  if (screws) {
+    for (let i = 0; i < 8; i++) {
+      const a = (i * Math.PI) / 4;
+      screws.appendChild(svgEl('circle', {
+        cx: (100 + 40 * Math.cos(a)).toFixed(2),
+        cy: (100 + 40 * Math.sin(a)).toFixed(2),
+        r: 2.2,
+      }));
+    }
+  }
+
+  // Hairspring: an Archimedean spiral coiling out from the centre.
+  const hs = document.getElementById('tbHairspring');
+  if (hs) {
+    const turns = 3.4, rMax = 30, steps = 220;
+    let d = '';
+    for (let i = 0; i <= steps; i++) {
+      const t = i / steps;
+      const a = t * turns * 2 * Math.PI;
+      const r = 3 + (rMax - 3) * t;
+      d += `${i === 0 ? 'M' : 'L'}${(100 + r * Math.cos(a)).toFixed(2)} ${(100 + r * Math.sin(a)).toFixed(2)} `;
+    }
+    hs.setAttribute('d', d);
+  }
+}
+
 // Show something on first load so the app never looks empty.
 $(function () {
+  buildTourbillon();
   displayWatch(WATCHES[0]);
 });

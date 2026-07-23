@@ -9,6 +9,66 @@
 </head>
 <body>
 <h1>Ryan's Watch DB</h1>
+
+<div class="tourbillon-stage" title="Tourbillon">
+    <svg class="tourbillon" viewBox="0 0 200 200" role="img" aria-label="Animated spinning tourbillon">
+        <defs>
+            <radialGradient id="tbGold" cx="50%" cy="38%" r="70%">
+                <stop offset="0%" stop-color="#f7e9b6" />
+                <stop offset="55%" stop-color="#c8a84b" />
+                <stop offset="100%" stop-color="#856a2b" />
+            </radialGradient>
+            <filter id="tbGlow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur stdDeviation="1.3" result="b" />
+                <feMerge>
+                    <feMergeNode in="b" />
+                    <feMergeNode in="SourceGraphic" />
+                </feMerge>
+            </filter>
+        </defs>
+
+        <!-- Fixed bezel + minute track -->
+        <circle class="tb-bezel" cx="100" cy="100" r="95" />
+        <circle class="tb-bezel-inner" cx="100" cy="100" r="86" />
+        <g class="tb-ticks" id="tbTicks"></g>
+
+        <!-- Rotating carriage (one slow revolution) -->
+        <g class="tb-cage" filter="url(#tbGlow)">
+            <circle class="tb-cage-rim" cx="100" cy="100" r="70" />
+            <line class="tb-arm" x1="100" y1="100" x2="100" y2="30" />
+            <line class="tb-arm" x1="100" y1="100" x2="160.6" y2="135" />
+            <line class="tb-arm" x1="100" y1="100" x2="39.4" y2="135" />
+            <circle class="tb-jewel" cx="100" cy="30" r="4.5" />
+            <circle class="tb-jewel" cx="160.6" cy="135" r="4.5" />
+            <circle class="tb-jewel" cx="39.4" cy="135" r="4.5" />
+
+            <!-- Escape wheel (ticks on its own pivot while it orbits) -->
+            <g class="tb-escape">
+                <circle class="tb-escape-hub" cx="100" cy="52" r="13" />
+                <path class="tb-escape-teeth" id="tbEscapeTeeth" />
+                <circle class="tb-pivot" cx="100" cy="52" r="2.4" />
+            </g>
+        </g>
+
+        <!-- Balance wheel (beats back and forth) -->
+        <g class="tb-balance">
+            <path class="tb-hairspring" id="tbHairspring" />
+            <circle class="tb-balance-rim" cx="100" cy="100" r="40" />
+            <circle class="tb-balance-rim2" cx="100" cy="100" r="33" />
+            <g class="tb-spokes">
+                <line x1="100" y1="100" x2="100" y2="60" />
+                <line x1="100" y1="100" x2="134.6" y2="120" />
+                <line x1="100" y1="100" x2="65.4" y2="120" />
+            </g>
+            <g class="tb-screws" id="tbScrews"></g>
+        </g>
+
+        <!-- Centre ruby -->
+        <circle class="tb-center" cx="100" cy="100" r="5" />
+    </svg>
+    <span class="tourbillon-label">Flying Tourbillon</span>
+</div>
+
 <div class="content">
     <div class="watch-details">
         <div class="search-bar">

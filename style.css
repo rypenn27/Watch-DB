@@ -52,6 +52,78 @@ h1::after {
   margin: 12px auto 0;
 }
 
+/* ── Tourbillon ── */
+.tourbillon-stage {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  margin: 2px auto 24px;
+}
+
+.tourbillon {
+  width: 132px;
+  height: 132px;
+  overflow: visible;
+  filter: drop-shadow(0 0 16px rgba(200, 168, 75, 0.22));
+}
+
+.tourbillon-label {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: rgba(200, 168, 75, 0.6);
+}
+
+.tb-bezel { fill: none; stroke: rgba(200, 168, 75, 0.35); stroke-width: 2; }
+.tb-bezel-inner { fill: rgba(255, 255, 255, 0.015); stroke: rgba(200, 168, 75, 0.16); stroke-width: 1; }
+.tb-ticks line { stroke: rgba(200, 168, 75, 0.4); stroke-width: 1.2; }
+
+.tb-cage-rim { fill: none; stroke: url(#tbGold); stroke-width: 2; opacity: 0.9; }
+.tb-arm { stroke: url(#tbGold); stroke-width: 3; stroke-linecap: round; }
+.tb-jewel { fill: #c0303a; stroke: #e2c97e; stroke-width: 1; }
+
+.tb-escape-hub { fill: rgba(18, 16, 10, 0.7); stroke: url(#tbGold); stroke-width: 1.5; }
+.tb-escape-teeth { fill: none; stroke: #e2c97e; stroke-width: 1.3; stroke-linejoin: round; }
+.tb-pivot { fill: #e2c97e; }
+
+.tb-balance-rim { fill: none; stroke: url(#tbGold); stroke-width: 3.5; }
+.tb-balance-rim2 { fill: none; stroke: rgba(226, 201, 126, 0.5); stroke-width: 1.2; }
+.tb-spokes line { stroke: url(#tbGold); stroke-width: 2.4; stroke-linecap: round; }
+.tb-screws circle { fill: #f5e4a8; }
+.tb-hairspring { fill: none; stroke: rgba(245, 228, 168, 0.85); stroke-width: 1; }
+.tb-center { fill: #c0303a; stroke: #f5e4a8; stroke-width: 1.2; }
+
+/* Each moving part rotates about its own centre */
+.tb-cage,
+.tb-escape,
+.tb-balance {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.tb-cage { animation: tb-spin 12s linear infinite; }
+.tb-escape { animation: tb-spin-rev 5s steps(45) infinite; }
+.tb-balance { animation: tb-beat 0.8s ease-in-out infinite; }
+
+@keyframes tb-spin { to { transform: rotate(360deg); } }
+@keyframes tb-spin-rev { to { transform: rotate(-360deg); } }
+@keyframes tb-beat {
+  0%   { transform: rotate(-155deg); }
+  50%  { transform: rotate(155deg); }
+  100% { transform: rotate(-155deg); }
+}
+
+/* Respect users who prefer no motion */
+@media (prefers-reduced-motion: reduce) {
+  .tb-cage,
+  .tb-escape,
+  .tb-balance { animation: none; }
+}
+
 .content {
   position: relative;
   z-index: 1;
